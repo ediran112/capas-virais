@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-brand-bg: #F3F3F3;
+  --color-brand-title-start: #171717;
+  --color-brand-title-end: #7B7B7B;
+  --color-brand-btn-text: #FFFFFF;
+  --color-brand-subtitle: #000000;
+  --color-brand-card-title: #000000;
+  --color-brand-card-subtitle: #5B5B5B;
+  --color-brand-border: #DADADA;
+
+  --animate-scroll-up: scroll-up 20s linear infinite;
+  --animate-scroll-down: scroll-down 20s linear infinite;
+  --animate-scroll-left: scroll-left 20s linear infinite;
+  --animate-scroll-right: scroll-right 20s linear infinite;
+  --animate-scroll-testimonials: scroll-left 60s linear infinite;
+
+  @keyframes scroll-up {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(-50%);
+    }
+  }
+
+  @keyframes scroll-down {
+    0% {
+      transform: translateY(-50%);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scroll-left {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes scroll-right {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+}
+
+body {
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-subtitle);
+  overflow-x: hidden;
+}
+
+.text-gradient {
+  background: linear-gradient(180deg, var(--color-brand-title-start) 0%, var(--color-brand-title-end) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.title-font {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.mask-image-vertical {
+  mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+}
+
+.mask-image-horizontal {
+  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* ─── CSS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.55s ease,
+              transform 0.55s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* DOBRA 2 – DESKTOP */
+@media (min-width: 1024px) {
+  .dobra-2 .card {
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
+  }
+}
+
+/* NÃO alterar mobile */
+@media (max-width: 1023px) {
+  .dobra-2 .card {
+    padding-top: initial;
+    padding-bottom: initial;
+  }
+}
+
+/* ÍCONE 1 — Gamepad: se desenha */
+.icon-draw line, .icon-draw path {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: draw 4s ease-in-out infinite;
+}
+.icon-draw line:nth-child(1) { animation-delay: 0s; }
+.icon-draw line:nth-child(2) { animation-delay: 0.3s; }
+.icon-draw line:nth-child(3) { animation-delay: 0.6s; }
+.icon-draw line:nth-child(4) { animation-delay: 0.9s; }
+.icon-draw path { animation-delay: 1.2s; }
+@keyframes draw {
+  0%   { stroke-dashoffset: 300; }
+  50%  { stroke-dashoffset: 0; }
+  80%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 300; }
+}
+
+/* ÍCONE 2 — Maximize: cantos se aproximam e afastam */
+.c-tl { animation: tl 3.2s ease-in-out infinite; }
+.c-tr { animation: tr 3.2s ease-in-out infinite; }
+.c-bl { animation: bl 3.2s ease-in-out infinite; }
+.c-br { animation: br 3.2s ease-in-out infinite; }
+@keyframes tl { 0%,100% { transform: translate(0,0); } 35%,55% { transform: translate(5px,5px); } }
+@keyframes tr { 0%,100% { transform: translate(0,0); } 35%,55% { transform: translate(-5px,5px); } }
+@keyframes bl { 0%,100% { transform: translate(0,0); } 35%,55% { transform: translate(5px,-5px); } }
+@keyframes br { 0%,100% { transform: translate(0,0); } 35%,55% { transform: translate(-5px,-5px); } }
+
+/* ÍCONE 3 — Refresh: giro anti-horário fluido */
+.icon-swing { transform-origin: center; animation: spin-smooth 3s ease-in-out infinite; }
+@keyframes spin-smooth { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }
+
+/* ÍCONE 4 — File-up: folha flutua, seta sobe e some */
+.icon-float { animation: float-up 2.4s ease-in-out infinite; transform-origin: center; }
+.arrow-line { animation: arrow-rise 2.4s ease-in-out infinite; transform-origin: 12px 18px; }
+.arrow-head { animation: arrow-rise 2.4s ease-in-out infinite; transform-origin: 12px 15px; }
+@keyframes float-up { 0% { transform: translateY(0px); } 50% { transform: translateY(-4px); } 100% { transform: translateY(0px); } }
+@keyframes arrow-rise {
+  0%   { transform: translateY(0px); opacity: 1; }
+  60%  { transform: translateY(-6px); opacity: 0; }
+  61%  { transform: translateY(0px); opacity: 0; }
+  80%  { transform: translateY(0px); opacity: 0; }
+  100% { transform: translateY(0px); opacity: 1; }
+}
+
