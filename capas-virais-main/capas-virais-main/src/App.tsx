@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Star, ArrowRight, Copy, Infinity, TrendingUp, Clock, ListTodo, Shuffle, MessageCircle, Gamepad2, Maximize, RefreshCcw, FileUp, ChevronDown } from 'lucide-react';
 import gsap from "gsap";
@@ -429,6 +429,8 @@ export default function App() {
   const [isFaleConoscoHovered, setIsFaleConoscoHovered] = useState(false);
   const [isVejaTrabalhosHovered, setIsVejaTrabalhosHovered] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [vagas] = useState(5);
   
   const scrollRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef({ isDragging: false, lastX: 0 });
@@ -534,6 +536,25 @@ export default function App() {
   const handleMouseUpOrLeave = () => {
     dragRef.current.isDragging = false;
   };
+
+  useEffect(() => {
+    const calc = () => {
+      const now = new Date();
+      const end = new Date();
+      end.setDate(end.getDate() + ((7 - end.getDay()) % 7 || 7));
+      end.setHours(23, 59, 59, 0);
+      const diff = end.getTime() - now.getTime();
+      setTimeLeft({
+        days: Math.floor(diff / 86400000),
+        hours: Math.floor((diff % 86400000) / 3600000),
+        minutes: Math.floor((diff % 3600000) / 60000),
+        seconds: Math.floor((diff % 60000) / 1000)
+      });
+    };
+    calc();
+    const id = setInterval(calc, 1000);
+    return () => clearInterval(id);
+  }, []);
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -802,6 +823,64 @@ export default function App() {
         </div>
       </section>
 
+
+      {/* Timer de Urgência */}
+      <section className="w-full flex flex-col items-center bg-[#0A0A0A] px-[20px] xl:px-10 py-[50px] xl:py-[80px] z-10 relative overflow-hidden">
+        <div className="w-full max-w-[860px] flex flex-col items-center text-center z-10">
+
+          <div className="flex items-center gap-[10px] mb-[20px]">
+            <span className="w-[8px] h-[8px] rounded-full bg-red-500 animate-pulse inline-block shrink-0" />
+            <span className="text-red-400 text-[11px] xl:text-[13px] font-semibold tracking-[0.2em] uppercase" style={{fontFamily: '"Space Grotesk", sans-serif'}}>Vagas Limitadas Esta Semana</span>
+          </div>
+
+          <h2 className="title-font text-[28px] xl:text-[44px] font-bold text-white leading-[1.15] mb-[16px]">
+            Restam apenas <span className="text-red-400">{vagas} vagas</span> disponíveis
+          </h2>
+
+          <p className="text-[15px] xl:text-[18px] text-white/50 font-medium leading-relaxed mb-[40px] max-w-[520px]">
+            Após preencher, a fila fecha até a próxima semana. Garanta sua vaga antes que o tempo acabe.
+          </p>
+
+          <div className="flex gap-[10px] xl:gap-[16px] mb-[44px]">
+            {[
+              { label: 'Dias', value: String(timeLeft.days).padStart(2, '0') },
+              { label: 'Horas', value: String(timeLeft.hours).padStart(2, '0') },
+              { label: 'Min', value: String(timeLeft.minutes).padStart(2, '0') },
+              { label: 'Seg', value: String(timeLeft.seconds).padStart(2, '0') },
+            ].map((item, i) => (
+              <div key={i} className="flex flex-col items-center gap-[10px]">
+                <div className="w-[72px] xl:w-[104px] h-[72px] xl:h-[104px] bg-white/5 border border-white/10 rounded-[16px] xl:rounded-[20px] flex items-center justify-center">
+                  <span className="title-font text-[28px] xl:text-[46px] font-bold text-white leading-none tabular-nums">
+                    {item.value}
+                  </span>
+                </div>
+                <span className="text-[10px] xl:text-[12px] text-white/30 uppercase tracking-[0.15em]" style={{fontFamily: '"Space Grotesk", sans-serif'}}>{item.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <button
+            className="group relative flex items-center justify-center gap-3 md:gap-4 md:hover:gap-8 rounded-full px-8 py-4 md:px-10 md:hover:px-14 md:py-5 text-[15px] md:text-[17px] font-extrabold text-white tracking-wide transition-all duration-500 ease-out md:hover:scale-105 w-full sm:w-auto"
+            style={{boxShadow: '0 20px_50px_-10px rgba(239,68,68,0.4)', fontFamily: '"Space Grotesk", sans-serif'}}
+            onClick={() => window.open('https://wa.me/5521971428453', '_blank')}
+          >
+            <div className="absolute inset-0 rounded-full bg-gradient-to-b from-red-500 to-red-700 transition-all duration-500" />
+            <div className="absolute inset-[2px] rounded-full bg-gradient-to-b from-red-600 to-red-800 transition-all duration-500" />
+            <span className="relative z-10 mt-[2px]">Garantir minha vaga agora</span>
+            <svg className="relative z-10 w-[80px] md:w-[130px] md:group-hover:w-[160px] transition-all duration-500 ease-out" viewBox="0 0 112 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="arrow-timer" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#dc2626" stopOpacity="0" />
+                  <stop offset="60%" stopColor="#ef4444" stopOpacity="0.5" />
+                  <stop offset="100%" stopColor="#fca5a5" stopOpacity="1" />
+                </linearGradient>
+              </defs>
+              <path d="M0 5H110 M104 1L110 5L104 9" stroke="url(#arrow-timer)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+
+        </div>
+      </section>
       {/* Dobra 3 */}
       <section id="miniaturas" className="w-full flex flex-col items-center bg-[#F6F6F6] px-[20px] xl:px-10 py-[60px] xl:py-[100px] z-10 relative">
         <div className="w-full max-w-[1280px] flex flex-col items-center">
